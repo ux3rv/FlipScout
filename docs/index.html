@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlipScout</title>
+<meta name="description" content="A free Windows app that tells you if a Murder Mystery 2 trade is good before you accept.">
+<link rel="canonical" href="https://ux3rv.github.io/FlipScout/">
+<meta property="og:title" content="FlipScout">
+<meta property="og:description" content="Know if an MM2 trade is good before you accept. Free for Windows.">
+<meta property="og:url" content="https://ux3rv.github.io/FlipScout/">
+<meta property="og:image" content="https://ux3rv.github.io/FlipScout/scan-after.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:light;--win:#14714b;--loss:#ae2f3a;--fair:#35507f;--none:#3a4144;--now:var(--win);--paper:#f1f5f2;--ink:#0d1f18;--soft:#4d5f57;--line:#cfdad4;--mint:#2edc9d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.028em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,62px)}h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:20px;font-weight:650;line-height:1.3}
+p{max-width:60ch;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1240px,100% - max(8vw,32px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;border:0;font-weight:650;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.light{background:#fff;color:var(--ink)}.ghost{background:#0003;color:#fff}.dark{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+
+/* The first screen is the answer itself: its colour is the result of the trade */
+.hero{position:relative;background:var(--now);color:#fff;overflow:clip;transition:background-color .5s}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero polygon{fill:#fff;opacity:var(--o);transform-box:fill-box;transform-origin:50% 60%}
+.hero.go polygon{animation:tri .75s var(--d) cubic-bezier(.2,.8,.2,1) both}
+@keyframes tri{0%{opacity:0;transform:scale(.55)}45%{opacity:calc(var(--o)*2.6)}100%{opacity:var(--o);transform:none}}
+.hero .wrap{position:relative}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:18px}
+nav a{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .brand{gap:12px;font-size:20px;font-weight:700;margin-right:auto}nav .brand img{width:40px;border-radius:10px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(20px,3.5vw,52px) clamp(48px,6vw,88px)}
+.top>div>p{font-size:19px;margin-top:20px;max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.acts+p{font-size:15px!important;margin-top:16px!important}
+.said{min-height:5.2em}
+.said b{display:block;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.said span{display:block;margin-top:6px;font-size:17px}
+.sum{display:flex;justify-content:space-between;align-items:end;font-weight:550}
+.sum b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sum div:last-child{text-align:right}
+.bar{position:relative;height:6px;border-radius:3px;background:#ffffff4d;margin:16px 0 26px}
+.bar i{position:absolute;top:0;height:6px;border-radius:3px;background:#fff;left:var(--l);width:var(--w);transition:left .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1)}
+.bar u{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;left:var(--x);transition:left .5s cubic-bezier(.3,1.3,.5,1)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.sides p{font-weight:600;margin-bottom:10px}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tray button{position:relative;aspect-ratio:1;border:0;border-radius:14px;padding:0;background:#0000002e;color:#fff;transition:background-color .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.tray button:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.tray img{position:absolute;inset:20% 14% 22%;width:72%;height:58%;object-fit:contain;opacity:.62;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tray [aria-pressed=true]{background:#fff;color:var(--ink)}
+.tray [aria-pressed=true] img{opacity:1;transform:scale(1.13)}
+.tray b{position:absolute;top:7px;left:10px;font-size:15px;line-height:1.2}
+.tray span{position:absolute;inset:auto 4px 6px;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+section{padding-block:clamp(64px,8.5vw,128px)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px 64px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.soft{color:var(--soft)}
+.scan{position:relative;border-radius:22px;overflow:hidden;background:#222}
+.scan img{width:100%}
+.scan img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.scan::after{content:"";position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:var(--mint);box-shadow:0 0 28px 8px #2edc9d99;opacity:var(--s)}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+.scan{--p:0%;--s:0}.scan.on{--p:100%;transition:--p 1.3s cubic-bezier(.5,0,.3,1)}.scan.on::after{animation:beam 1.4s both}
+@keyframes beam{0%,85%{opacity:1}100%{opacity:0}}
+.keys{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:24px}
+.keys button{display:flex;gap:8px;padding:0;border:0;background:none;font-weight:700;font-size:19px}
+kbd{font:inherit;display:grid;place-items:center;height:56px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:0 5px 0 #6b7f76;transition:.1s}
+.keys button:hover kbd{background:#1c3a2e}.keys button:active kbd,.keys .down kbd{transform:translateY(5px);box-shadow:none}
+
+.swap{background:#23080c;color:#fff}
+.swap .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,88px);align-items:center}
+.swap p{margin-top:18px;color:#f0c9cd}
+.stage{border-radius:22px;background:#3a1218;padding:clamp(16px,3vw,32px)}
+.alarm{border-radius:14px;background:#e02337;padding:14px 20px;font-size:15px;line-height:1.4;visibility:hidden;opacity:0;transform:translateY(-12px)}
+.alarm b{display:block;font-size:22px;letter-spacing:-.01em}
+.swapped .alarm{visibility:visible;opacity:1;transform:none;transition:.25s .15s;animation:shake .45s .15s}
+@keyframes shake{20%{translate:-9px}40%{translate:8px}60%{translate:-5px}80%{translate:3px}}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.slot small{font-size:15px;color:#f0c9cd}
+.slot div{position:relative;height:clamp(150px,18vw,210px);border-radius:16px;background:#0004;margin-top:8px;overflow:hidden}
+.slot img{position:absolute;inset:16% 10% 24%;width:80%;height:60%;object-fit:contain;transition:.4s cubic-bezier(.5,-.3,.4,1.3)}
+.slot span{position:absolute;left:14px;right:14px;bottom:10px;display:flex;justify-content:space-between;font-weight:600;transition:opacity .2s}
+.slot .new{transform:translateY(150%)}.slot span.new{opacity:0;transform:none}
+.swapped .old{transform:translateY(-150%) rotate(-12deg)}.swapped span.old{opacity:0;transform:none}.swapped .slot .new{transform:none;opacity:1}
+.swap .btn{margin-top:26px}
+
+.app img{border-radius:18px;width:100%}
+.pages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px)}
+figcaption{margin-top:16px;color:var(--soft)}figcaption b{color:var(--ink);font-weight:650}
+.pages figure img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.pages figure:hover img{transform:perspective(1400px) rotateX(3deg) rotateY(-4deg) scale(1.015)}
+.more{margin-top:32px;font-size:20px;color:var(--soft)}.more b{color:var(--ink)}
+.small{font-size:15px;color:var(--soft);margin-top:28px}
+
+.all{padding-top:0}.groups{columns:3 300px;column-gap:clamp(32px,4vw,64px);margin-top:clamp(28px,4vw,52px)}.groups>div{break-inside:avoid;padding-bottom:40px}.groups h3{font-size:24px;letter-spacing:-.015em;padding-bottom:6px}.groups li{padding-block:11px;border-top:1px solid var(--line);color:var(--soft);line-height:1.45}
+
+.safe{background:#dfe9e3}
+.safe .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,88px)}
+.safe li{padding-block:20px;border-top:1px solid #b5c7bd}.safe li p{color:var(--soft)}
+
+.join{background:var(--now);color:#fff;transition:background-color .5s}
+.join .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end}
+.join p{margin-top:18px;font-size:19px}.join .acts{justify-content:flex-end}
+footer{background:var(--ink);color:#b9cbc2;font-size:15px;padding-block:44px 56px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
+footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}
+@media(max-width:900px){.top,.head,.swap .wrap,.safe .wrap,.join .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.join .acts{justify-content:flex-start}}
+@media(max-width:640px){.tray img{left:24%;width:70%}.tray span{font-size:12px}.pages{grid-template-columns:minmax(0,1fr)}nav .brand{width:100%}nav{gap:0 22px}.sides{gap:0 14px}.tray{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.sum b{font-size:36px}.acts .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.scan::after{display:none}}
+</style>
+</head>
+<body>
+<header class="hero go" id="top">
+  <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap">
+    <nav aria-label="Main"><a class="brand" href="#top"><img src="icon.png" alt="" width="40" height="40">FlipScout</a><a href="#scan">In a trade</a><a href="#app">The app</a><a href="#features">Features</a><a href="#safe">Safety</a><a href="https://discord.gg/mmhYJJ4xd3">Discord</a></nav>
+    <div class="top">
+      <div>
+        <h1>Know if an MM2 trade is good before you accept</h1>
+        <p>FlipScout is a free Windows app for Murder Mystery 2. It reads the trade on your screen and tells you who wins.</p>
+        <div class="acts" data-get></div>
+      </div>
+      <div class="play">
+        <div class="said" aria-live="polite"><b id="verdict">You come out 4 ahead</b><span id="why">You get 7% more than you give.</span></div>
+        <div class="sum"><div>You give<b id="give">61</b></div><div>You get<b id="get">65</b></div></div>
+        <div class="bar" id="bar" style="--l:50%;--w:12%;--x:62%"><i></i><u></u></div>
+        <div class="sides"><div><p>Click your items</p><div class="tray" id="mine"></div></div><div><p>Click theirs</p><div class="tray" id="theirs"></div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="scan">
+  <div class="wrap">
+    <div class="head"><h2>Press two keys and the values are there</h2><p class="soft">Every item gets its price in the corner. Your mouse on one shows its demand, and a panel says what to ask for.</p></div>
+    <div class="scan"><img src="scan-before.webp" width="1100" height="672" alt="A Murder Mystery 2 trade window, before a scan."><img src="scan-after.webp" width="1100" height="672" alt="The same trade after a scan. Each item has a value, a card shows Corrupt at 230, and a panel says: You'd lose value. Ask for about 147 more, or take something out."></div>
+    <div class="keys"><button id="keys" aria-label="Scan the trade again"><kbd>Alt</kbd><kbd>T</kbd></button><p class="soft">Go on, press them. This is a real scan of a real trade.</p></div>
+  </div>
+</section>
+
+<section class="swap">
+  <div class="wrap">
+    <div><h2>It shouts when they swap an item</h2><p>A common trick is to take the good item out at the last second. FlipScout watches the trade while it’s open, turns red and plays a sound.</p><button class="btn light" id="again">Swap it again</button></div>
+    <div class="stage" id="stage">
+      <div class="alarm"><b>Stop. The offer changed</b>They swapped Icepiercer (250) for Shark (20).</div>
+      <div class="offer">
+        <div class="slot"><small>You give</small><div><img src="corrupt.webp" alt="Corrupt"><span>Corrupt<b>230</b></span></div></div>
+        <div class="slot"><small>You get</small><div><img class="old" src="icepiercer.webp" alt="Icepiercer"><span class="old">Icepiercer<b>250</b></span><img class="new" src="shark.webp" alt="Shark"><span class="new">Shark<b>20</b></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="head"><h2>It plans your next trade too</h2><p class="soft">Scan your inventory once. FlipScout then looks for trades people might really say yes to, and writes the message for you.</p></div>
+    <div class="pages">
+      <figure><img src="home.webp" loading="lazy" width="1650" height="1170" alt="FlipScout's home page: items worth 1,186, a chart, the six best items and a goal."><figcaption><b>Home.</b> What your items are worth, day by day, and how close your goal is.</figcaption></figure>
+      <figure><img src="plan.webp" loading="lazy" width="1650" height="1170" alt="FlipScout's plan page: a list of trades with what to give, what to get and a copy message button."><figcaption><b>Plan.</b> Trades that gain you value, and small steps up to better items.</figcaption></figure>
+      </div>
+    <p class="more"><b>In someone’s inventory.</b> Open it and press Alt+T. Items worth asking for get a green outline, and your mouse on one shows what to offer for it.</p>
+    <p class="small">These are pictures of the real app with sample items.</p>
+  </div>
+</section>
+
+<section class="all" id="features">
+  <div class="wrap">
+    <h2>Everything it does</h2>
+    <div class="groups">
+      <div><h3>In a trade</h3><ul><li>Puts a value on every item, adds up both sides and says who comes out ahead</li><li>Says what to ask for, what to add or what to take out</li><li>Compares demand, so you know if what you get is easy to trade on</li><li>Warns about items that are dropping, jump around in price or are new event items</li><li>Keeps watching while the trade is open, with a red bar and a sound if they take something back out</li><li>Marks an item it isn’t sure about instead of guessing</li></ul></div>
+      <div><h3>In an inventory</h3><ul><li>Theirs: a green outline on items worth asking for, and what you could offer for each one</li><li>Theirs: a purple outline on anything from your wishlist</li><li>Yours: what to keep and what to get rid of</li><li>Saves your items as you scroll, with how many you have</li><li>Your mouse on an item shows its value on both lists, demand, rarity and how steady the price is</li></ul></div>
+      <div><h3>Plan</h3><ul><li>Realistic trades that gain you value with the items you own</li><li>Steps to split one big item, then combine up to a better one</li><li>Small steps toward a goal you pick</li><li>Pick what you’d give and see what to ask for</li><li>Copies a trade message to paste in chat</li></ul></div>
+      <div><h3>Progress</h3><ul><li>What your items are worth, on a chart day by day</li><li>Trade history with what you gained on each one, and your last 7 days</li><li>Price changes over 14 days, and a notification when your items, goal or wishlist change price</li><li>A short summary after you close Roblox</li><li>Notes on players: mark them as good or to avoid</li></ul></div>
+      <div><h3>Values</h3><ul><li>Search more than 1,000 items</li><li>Use MM2Values, Supreme Values or the average of both</li><li>New prices every 2 hours while it’s open</li></ul></div>
+      <div><h3>Share</h3><ul><li>Turn a trade, your week or your portfolio into a picture, GIF or video</li><li>Hide your items, the values or your nickname first</li><li>A profile with a nickname, picture, bio and favorite items that stays on your PC</li></ul></div>
+      <div><h3>Make it yours</h3><ul><li>Pick a background and color, or use your own</li><li>Change the shortcuts, sounds and how close counts as fair</li><li>Move the result card, resize it or make it see-through</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="safe" id="safe">
+  <div class="wrap">
+    <h2>It only looks at your screen</h2>
+    <ul>
+      <li><h3>It never clicks, types or trades</h3><p>You make every trade yourself.</p></li>
+      <li><h3>It never changes Roblox</h3><p>It reads what’s visible, the way you do.</p></li>
+      <li><h3>It never asks for a login</h3><p>No password and no cookie. Your items and history stay on your PC.</p></li>
+      <li><h3>Windows may warn you the first time</h3><p>FlipScout is new and isn’t signed by a company, so Windows can say it doesn’t know it. Only use the download linked here or in the Discord server. If a stranger sends you a FlipScout file, don’t open it.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="join">
+  <div class="wrap"><div><h2>Ask if your trade is worth it</h2><p>The Discord server is for trade checks, trade ads, help and new versions.</p></div><div class="acts" data-get></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b>FlipScout</b><p>Made by uxerv. Free, for Windows 11.</p></div><div><p>Values come from mm2values.com, and Supreme Values through rblxvalue.com. The ones on this page are from December 28, 2026.</p><p>Not affiliated with Roblox, Nikilis or any value site.</p></div></div></footer>
+
+<script>
+{
+  const DISCORD = 'https://discord.gg/mmhYJJ4xd3', DOWNLOAD = 'https://github.com/ux3rv/FlipScout/releases/latest'; // always the newest release
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for (const box of document.querySelectorAll('[data-get]')) {
+    const top = box.closest('.hero');
+    box.innerHTML = DOWNLOAD ? `<a class="btn light" href="${DOWNLOAD}">Download for Windows</a><a class="btn ghost" href="${DISCORD}">Join the Discord</a>` : `<a class="btn light" href="${DISCORD}">Join the Discord</a>`;
+    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.</p>' : '<p>The download is almost ready. The server hears first.</p>');
+  }
+
+  // The triangles from the logo
+  const hero = $('top'), svg = hero.querySelector('svg'), W = 1600, H = 900, w = 200, h = 225;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let shapes = '';
+  for (let r = 0; r < 4; r++) for (let c = -1; c < 17; c++) {
+    const x = c * w / 2, y = r * h, up = (c + r) % 2 === 0, o = [.02, .09, .05, .13, .03, .07][Math.abs(c * 7 + r * 5) % 6];
+    shapes += `<polygon points="${up ? `${x},${y + h} ${x + w / 2},${y} ${x + w},${y + h}` : `${x},${y} ${x + w},${y} ${x + w / 2},${y + h}`}" style="--o:${o};--d:${(Math.max(0, c) * 28 + r * 45)}ms"/>`;
+  }
+  svg.innerHTML = shapes;
+
+  const mine = [['Batwing', 40, 1], ['Swirlygun', 18, 1], ['Seer', 3, 1], ['SwirlyAxe', 35], ['Heartblade', 65], ['Corrupt', 230]];
+  const theirs = [['Icebreaker', 65, 1], ['Luger', 21], ['Shark', 20], ['Candy', 130], ['Icepiercer', 250], ['Heart Wand', 345]];
+  const fill = (id, list) => $(id).innerHTML = list.map(([n, v, on]) => `<button aria-pressed="${!!on}" data-v="${v}" aria-label="${n}, value ${v}"><b>${v}</b><img src="${n.toLowerCase().replace(' ', '-')}.webp" alt=""><span>${n}</span></button>`).join('');
+  fill('mine', mine); fill('theirs', theirs);
+
+  const shown = { give: 61, get: 65 }, runs = {};
+  function count(id, to) {
+    const from = shown[id], start = performance.now(); shown[id] = to; cancelAnimationFrame(runs[id]);
+    if (calm) { $(id).textContent = to; return; }
+    const step = t => { const k = Math.min(1, (t - start) / 420); $(id).textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) runs[id] = requestAnimationFrame(step); };
+    runs[id] = requestAnimationFrame(step);
+  }
+  const total = id => [...$(id).querySelectorAll('[aria-pressed=true]')].reduce((s, b) => s + +b.dataset.v, 0);
+  let was = 'win';
+  function weigh() {
+    const g = total('mine'), t = total('theirs'), d = t - g, big = Math.max(g, t);
+    const is = !g || !t ? 'none' : Math.abs(d) / g <= .03 ? 'fair' : d > 0 ? 'win' : 'loss';
+    $('verdict').textContent = { none: 'Pick something on both sides', fair: 'A fair trade', win: `You come out ${d} ahead`, loss: `You’re overpaying by ${-d}` }[is];
+    $('why').textContent = { none: 'Then you’ll see who wins.', fair: 'Both sides are worth about the same.', win: `You get ${Math.round(d / g * 100)}% more than you give.`, loss: `You give ${Math.round(-d / t * 100)}% more than you get.` }[is];
+    count('give', g); count('get', t);
+    const x = is === 'none' ? 50 : 50 + Math.max(-1, Math.min(1, d / big * 2)) * 49;
+    for (const [k, v] of [['--x', x], ['--l', Math.min(50, x)], ['--w', Math.abs(x - 50)]]) $('bar').style.setProperty(k, v + '%');
+    if (is === was) return;
+    was = is; document.documentElement.style.setProperty('--now', `var(--${is})`);
+    hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go');
+  }
+  for (const id of ['mine', 'theirs']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); weigh(); } });
+  weigh();
+
+  // The scan and the swap play once when you get there, and again when you ask
+  const scan = document.querySelector('.scan'), keys = $('keys'), stage = $('stage');
+  const replay = (el, name, wait) => { el.classList.remove(name); void el.offsetWidth; setTimeout(() => el.classList.add(name), wait); };
+  const press = () => { keys.classList.add('down'); setTimeout(() => keys.classList.remove('down'), 160); replay(scan, 'on', 350); };
+  keys.addEventListener('click', press);
+  addEventListener('keydown', e => { if (e.altKey && e.key.toLowerCase() === 't') { e.preventDefault(); press(); } });
+  $('again').addEventListener('click', () => replay(stage, 'swapped', 900));
+  const seen = new IntersectionObserver(list => { for (const s of list) if (s.isIntersecting) { seen.unobserve(s.target); s.target === scan ? press() : replay(stage, 'swapped', 900); } }, { threshold: .55 });
+  seen.observe(scan); seen.observe(stage);
+}
+</script>
+</body>
+</html>
