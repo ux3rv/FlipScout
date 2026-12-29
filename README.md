@@ -1,8 +1,8 @@
 <img src="pictures/icon.png" width="96" alt="FlipScout icon">
 
-# FlipScout
+# FlipScout: free MM2 trade analyzer
 
-A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade and it tells you what both sides are worth and who comes out ahead.
+A free trade analyzer and trade checker for Murder Mystery 2 (MM2) on Windows. Press **Alt+T** in a trade and it tells you what both sides are worth and who comes out ahead.
 
 **[Download FlipScout](https://github.com/ux3rv/FlipScout/releases/latest)** · [Join the Discord](https://discord.gg/mmhYJJ4xd3) · [Website](https://ux3rv.github.io/FlipScout/)
 
