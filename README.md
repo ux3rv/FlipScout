@@ -6,6 +6,10 @@ A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade 
 
 **[Download FlipScout](https://github.com/ux3rv/FlipScout/releases/latest)** · [Join the Discord](https://discord.gg/mmhYJJ4xd3) · [Website](https://ux3rv.github.io/FlipScout/)
 
+[![A 3D trade card made by FlipScout. It tilts while the number counts up to +144, next to a large ice crossbow.](pictures/card.webp)](https://ux3rv.github.io/FlipScout/)
+
+FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on the website](https://ux3rv.github.io/FlipScout/).
+
 **Is it a virus?** 0 of 70 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c) of the 4.6 download from December 28, 2026.
 
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
@@ -53,7 +57,7 @@ A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade 
 
 **Share**
 
-- Turn a trade, your week or your portfolio into a picture, GIF or video
+- Turn a trade, your week or your portfolio into a 3D card that tilts, and save it as a picture, GIF or video
 - Hide your items, the values or your nickname first
 - A profile with a nickname, picture, bio and favorite items that stays on your PC
 
