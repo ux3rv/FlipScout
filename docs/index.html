@@ -200,6 +200,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}
       <li><h3>It never clicks, types or trades</h3><p>You make every trade yourself.</p></li>
       <li><h3>It never changes Roblox</h3><p>It reads what’s visible, the way you do.</p></li>
       <li><h3>It never asks for a login</h3><p>No password and no cookie. Your items and history stay on your PC.</p></li>
+      <li><h3>Is it a virus? 70 scanners found nothing</h3><p>VirusTotal checked the 4.6 download with 70 virus scanners on December 28, 2026, and none of them flagged it. <a href="https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c">See the scan</a></p></li>
       <li><h3>Windows may warn you the first time</h3><p>FlipScout is new and isn’t signed by a company, so Windows can say it doesn’t know it. Only use the download linked here or in the Discord server. If a stranger sends you a FlipScout file, don’t open it.</p></li>
     </ul>
   </div>
@@ -219,7 +220,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}
   for (const box of document.querySelectorAll('[data-get]')) {
     const top = box.closest('.hero');
     box.innerHTML = DOWNLOAD ? `<a class="btn light" href="${DOWNLOAD}">Download for Windows</a><a class="btn ghost" href="${DISCORD}">Join the Discord</a>` : `<a class="btn light" href="${DISCORD}">Join the Discord</a>`;
-    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.</p>' : '<p>The download is almost ready. The server hears first.</p>');
+    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.<br><a href="https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c">0 of 70 virus scanners flagged it. See the scan</a></p>' : '<p>The download is almost ready. The server hears first.</p>');
   }
 
   // The triangles from the logo
