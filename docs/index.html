@@ -8,8 +8,10 @@
 <link rel="canonical" href="https://ux3rv.github.io/FlipScout/">
 <meta property="og:title" content="FlipScout">
 <meta property="og:description" content="Know if an MM2 trade is good before you accept. Free for Windows.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ux3rv.github.io/FlipScout/">
-<meta property="og:image" content="https://ux3rv.github.io/FlipScout/scan-after.webp">
+<meta property="og:image" content="https://ux3rv.github.io/FlipScout/card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
@@ -36,8 +38,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* The first screen is the answer itself: its colour is the result of the trade */
 .hero{position:relative;background:var(--now);color:#fff;overflow:clip;transition:background-color .5s}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero polygon{fill:#fff;opacity:var(--o);transform-box:fill-box;transform-origin:50% 60%}
-.hero.go polygon{animation:tri .75s var(--d) cubic-bezier(.2,.8,.2,1) both}
+.hero>svg polygon{fill:#fff;opacity:var(--o);transform-box:fill-box;transform-origin:50% 60%}
+.hero.go>svg polygon{animation:tri .75s var(--d) cubic-bezier(.2,.8,.2,1) both}
 @keyframes tri{0%{opacity:0;transform:scale(.55)}45%{opacity:calc(var(--o)*2.6)}100%{opacity:var(--o);transform:none}}
 .hero .wrap{position:relative}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:18px}
@@ -47,15 +49,18 @@ nav .brand{gap:12px;font-size:20px;font-weight:700;margin-right:auto}nav .brand 
 .top>div>p{font-size:19px;margin-top:20px;max-width:36ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .acts+p{font-size:15px!important;margin-top:16px!important}
-.said{min-height:5.2em}
-.said b{display:block;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
-.said span{display:block;margin-top:6px;font-size:17px}
-.sum{display:flex;justify-content:space-between;align-items:end;font-weight:550}
-.sum b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.sum div:last-child{text-align:right}
-.bar{position:relative;height:6px;border-radius:3px;background:#ffffff4d;margin:16px 0 26px}
-.bar i{position:absolute;top:0;height:6px;border-radius:3px;background:#fff;left:var(--l);width:var(--w);transition:left .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1)}
-.bar u{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;left:var(--x);transition:left .5s cubic-bezier(.3,1.3,.5,1)}
+.said{min-height:3.4em;margin-bottom:16px}
+.said b{display:block;font-size:clamp(22px,2.1vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.said span{display:block;font-size:16px}
+/* The app's share card: the same sheets, at the same depths. One unit is one pixel of the 1200 by 675 card. */
+.view{container-type:inline-size;perspective:135.4cqw;touch-action:pan-y;cursor:grab;margin-bottom:22px}
+.card{position:relative;aspect-ratio:16/9;transform-style:preserve-3d;transform:rotateX(calc(var(--y)*-20deg)) rotateY(calc(var(--x)*26deg));--x:.14;--y:.06}
+.card>*{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--z)*100cqw/1200)) scale(calc(1 - var(--z)/1625));pointer-events:none}
+.card .shade{inset:7%;width:auto;height:auto;border-radius:3cqw;background:#000;opacity:.6;filter:blur(3.6cqw);--z:-62}
+.card .back{border-radius:3cqw;overflow:hidden;--z:0}
+.back svg{display:block;width:100%;height:100%}
+.back::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 46.7cqw at calc(50% + var(--x)*100%) calc(50% + var(--y)*100%),#fff,#fff0);opacity:var(--shine)}
+.card text{font-family:"Instrument Sans","Segoe UI",sans-serif;font-weight:700}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 .sides p{font-weight:600;margin-bottom:10px}
 .tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -119,7 +124,7 @@ footer{background:var(--ink);color:#b9cbc2;font-size:15px;padding-block:44px 56p
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
 footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.social{display:flex;flex-wrap:wrap;gap:4px 20px}.social a{color:#fff;padding-block:6px}
 @media(max-width:900px){.top,.head,.swap .wrap,.safe .wrap,.join .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.join .acts{justify-content:flex-start}}
-@media(max-width:640px){.tray img{left:24%;width:70%}.tray span{font-size:12px}.pages{grid-template-columns:minmax(0,1fr)}nav .brand{width:100%}nav{gap:0 22px}.sides{gap:0 14px}.tray{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.sum b{font-size:36px}.acts .btn{flex:1 1 100%}}
+@media(max-width:640px){.tray img{left:24%;width:70%}.tray span{font-size:12px}.pages{grid-template-columns:minmax(0,1fr)}nav a:not(.brand){display:none}.sides{gap:0 14px}.tray{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.sum b{font-size:36px}.acts .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.scan::after{display:none}}
 </style>
 </head>
@@ -131,13 +136,12 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
     <div class="top">
       <div>
         <h1>Know if an MM2 trade is good before you accept</h1>
-        <p>FlipScout is a free Windows app for Murder Mystery 2. It reads the trade on your screen and tells you who wins.</p>
+        <p>FlipScout is a free Windows app for Murder Mystery 2. It reads the trade on your screen, tells you who wins, and turns it into a 3D card you can send to your friends.</p>
         <div class="acts" data-get></div>
       </div>
       <div class="play">
-        <div class="said" aria-live="polite"><b id="verdict">You come out 4 ahead</b><span id="why">You get 7% more than you give.</span></div>
-        <div class="sum"><div>You give<b id="give">61</b></div><div>You get<b id="get">65</b></div></div>
-        <div class="bar" id="bar" style="--l:50%;--w:12%;--x:62%"><i></i><u></u></div>
+        <div class="view" id="view"><div class="card" id="card" role="img" aria-label="The trade as a FlipScout card"><div class="shade"></div><div class="back"><svg viewBox="0 0 1200 675"></svg></div><svg viewBox="0 0 1200 675" style="--z:32"></svg><svg viewBox="0 0 1200 675" style="--z:56"></svg><svg viewBox="0 0 1200 675" style="--z:100"></svg><svg viewBox="0 0 1200 675" style="--z:187" overflow="visible"></svg></div></div>
+        <div class="said" aria-live="polite"><b id="verdict">You come out 80 ahead</b><span id="why">You give 265 and get 345.</span></div>
         <div class="sides"><div><p>Click your items</p><div class="tray" id="mine"></div></div><div><p>Click theirs</p><div class="tray" id="theirs"></div></div></div>
       </div>
     </div>
@@ -187,7 +191,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
       <div><h3>Plan</h3><ul><li>Realistic trades that gain you value with the items you own</li><li>Steps to split one big item, then combine up to a better one</li><li>Small steps toward a goal you pick</li><li>Pick what you’d give and see what to ask for</li><li>Copies a trade message to paste in chat</li></ul></div>
       <div><h3>Progress</h3><ul><li>What your items are worth, on a chart day by day</li><li>Trade history with what you gained on each one, and your last 7 days</li><li>Price changes over 14 days, and a notification when your items, goal or wishlist change price</li><li>A short summary after you close Roblox</li><li>Notes on players: mark them as good or to avoid</li></ul></div>
       <div><h3>Values</h3><ul><li>Search more than 1,000 items</li><li>Use MM2Values, Supreme Values or the average of both</li><li>New prices every 2 hours while it’s open</li></ul></div>
-      <div><h3>Share</h3><ul><li>Turn a trade, your week or your portfolio into a picture, GIF or video</li><li>Hide your items, the values or your nickname first</li><li>A profile with a nickname, picture, bio and favorite items that stays on your PC</li></ul></div>
+      <div><h3>Share</h3><ul><li>Turn a trade, your week or your portfolio into a 3D card that tilts, and save it as a picture, GIF or video</li><li>Hide your items, the values or your nickname first</li><li>A profile with a nickname, picture, bio and favorite items that stays on your PC</li></ul></div>
       <div><h3>Make it yours</h3><ul><li>Pick a background and color, or use your own</li><li>Change the shortcuts, sounds and how close counts as fair</li><li>Move the result card, resize it or make it see-through</li></ul></div>
     </div>
   </div>
@@ -233,34 +237,97 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
   }
   svg.innerHTML = shapes;
 
-  const mine = [['Batwing', 40, 1], ['Swirlygun', 18, 1], ['Seer', 3, 1], ['SwirlyAxe', 35], ['Heartblade', 65], ['Corrupt', 230]];
-  const theirs = [['Icebreaker', 65, 1], ['Luger', 21], ['Shark', 20], ['Candy', 130], ['Icepiercer', 250], ['Heart Wand', 345]];
-  const fill = (id, list) => $(id).innerHTML = list.map(([n, v, on]) => `<button aria-pressed="${!!on}" data-v="${v}" aria-label="${n}, value ${v}"><b>${v}</b><img src="${n.toLowerCase().replace(' ', '-')}.webp" alt=""><span>${n}</span></button>`).join('');
+  const mine = [['Batwing', 40], ['Swirlygun', 18], ['Seer', 3], ['SwirlyAxe', 35, 1], ['Heartblade', 65], ['Corrupt', 230, 1]];
+  const theirs = [['Icebreaker', 65], ['Luger', 21], ['Shark', 20], ['Candy', 130], ['Icepiercer', 250], ['Heart Wand', 345, 1]];
+  const fill = (id, list) => $(id).innerHTML = list.map(([n, v, on]) => `<button aria-pressed="${!!on}" data-n="${n}" data-v="${v}" aria-label="${n}, value ${v}"><b>${v}</b><img src="${n.toLowerCase().replace(' ', '-')}.webp" alt=""><span>${n}</span></button>`).join('');
   fill('mine', mine); fill('theirs', theirs);
 
-  const shown = { give: 61, get: 65 }, runs = {};
-  function count(id, to) {
-    const from = shown[id], start = performance.now(); shown[id] = to; cancelAnimationFrame(runs[id]);
-    if (calm) { $(id).textContent = to; return; }
-    const step = t => { const k = Math.min(1, (t - start) / 420); $(id).textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) runs[id] = requestAnimationFrame(step); };
-    runs[id] = requestAnimationFrame(step);
+  // The share card, drawn like the app draws it (1200 by 675)
+  const card = $('card'), view = $('view'), [backing, bits, rest, number, star] = card.querySelectorAll('svg');
+  const FOX = 'M512,356 396,312 196,128 150,470 234,660 512,896 790,660 874,470 828,128 628,312z';
+  const TRIANGLES = [['640,0 930,0 780,250',0],['930,0 1200,0 1200,170',1],['930,0 1200,170 1000,330 780,250',2],['780,250 1000,330 820,520',1],['640,0 780,250 600,420',3],['780,250 820,520 600,420',0],['1200,170 1200,460 1000,330',0],['1000,330 1200,460 1080,675',2],['1000,330 1080,675 820,520',3],['820,520 1080,675 720,675',2],['600,420 820,520 720,675 560,675',1],['1200,460 1200,675 1080,675',1]];
+  const CRACK = '1.2,-0.2 0.8,0.2 0.72,0.36 0.6,0.33 0.52,0.52 0.4,0.47 0.3,0.68 0.18,0.72 -0.2,1.2';
+  const PIECES = [[CRACK + ' -0.2,-0.2', -.05, -.05, -10], [CRACK + ' 1.2,1.2', .04, .05, 3], ['0.52,0.38 0.6,0.42 0.53,0.48', .2, -.13, 40], ['0.4,0.42 0.47,0.46 0.4,0.53', -.17, .13, -30], ['0.6,0.3 0.66,0.34 0.6,0.39', .22, .03, 65]];
+  const LOOKS = {
+    win: { back: '#2edc9d', ink: '#06120d', shades: ['#28d093', '#3fe3a9', '#25c98c', '#34dfa2'], box: [750, 92, 400], bits: ['shards-win', 312] },
+    loss: { back: '#ff7a66', ink: '#1c0805', shades: ['#f76f5b', '#ff8a77', '#f0654f', '#fd8270'], box: [750, 92, 400], bits: ['shards-loss', 352] },
+    fair: { back: '#0d0e10', ink: '#f3f4f6', photo: 'card-fair', box: [712, 158, 370] },
+    none: { back: '#0d0e10', ink: '#f3f4f6', photo: 'card-none', box: [720, 92, 370] },
+  };
+  const file = n => n.toLowerCase().replace(' ', '-') + '.webp';
+  const signed = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v);
+  let counting;
+  function drawCard(is, give, get, d, percent) {
+    const k = LOOKS[is], [x, y, size] = k.box, cx = x + size / 2, cy = y + size / 2, dark = !k.shades, best = (is === 'loss' || !get.length ? give : get)[0];
+    card.style.setProperty('--glow', dark ? .15 : .42);
+    backing.innerHTML = `<rect width="1200" height="675" fill="${k.back}"/>` + (dark ? `<image href="${k.photo}.webp" width="1200" height="675" preserveAspectRatio="none"/>` : TRIANGLES.map(([p, s]) => `<polygon points="${p}" fill="${k.shades[s]}" stroke="${k.shades[s]}" stroke-width=".7"/>`).join(''));
+    bits.innerHTML = k.bits ? `<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="1090" x2="1175"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="edge" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="675"><rect width="1200" height="675" fill="url(#fade)"/></mask></defs><g mask="url(#edge)"><image href="${k.bits[0]}.webp" x="${cx - k.bits[1] - 14}" y="${cy - k.bits[1] + 8}" width="${k.bits[1] * 2}" height="${k.bits[1] * 2}"/></g>` : '';
+
+    let at = 48, tiles = '';
+    const square = inside => { tiles += inside; at += 104; };
+    const side = (items, others) => {
+      const room = Math.max(3, 6 - others), show = items.length > room ? room - 1 : items.length;
+      for (const [n] of items.slice(0, show)) square(`<rect x="${at}" y="539" width="92" height="92" rx="22" fill="${dark ? '#23262d' : k.ink}"/><rect x="${at}" y="539" width="92" height="92" rx="22" fill="url(#light)"/><image href="${file(n)}" x="${at + 11}" y="550" width="70" height="70"/>`);
+      if (items.length > show) square(`<rect x="${at}" y="539" width="92" height="92" rx="22" fill="${dark ? '#23262d' : k.ink}"/><text x="${at + 46}" y="597" font-size="34" text-anchor="middle" fill="${dark ? k.ink : k.back}">+${items.length - show}</text>`);
+      if (!items.length) square(`<rect x="${at + 2}" y="541" width="88" height="88" rx="20" fill="none" stroke="${k.ink}" stroke-width="4" stroke-dasharray="8 8"/>`);
+    };
+    side(give, get.length);
+    tiles += `<path transform="translate(${at + 2} 563)" d="M6,22h32M25,9l13,13 -13,13" fill="none" stroke="${k.ink}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`; at += 60;
+    side(get, give.length);
+    rest.innerHTML = `<defs><radialGradient id="light"><stop stop-color="#fff" stop-opacity=".41"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient><clipPath id="round"><circle cx="94" cy="90" r="46"/></clipPath></defs><image href="fox.webp" x="48" y="44" width="92" height="92" clip-path="url(#round)"/><circle cx="94" cy="90" r="44" fill="none" stroke="${k.ink}" stroke-width="4"/><g fill="${k.ink}"><text x="158" y="86" font-size="34">Your name</text><text x="158" y="116" font-size="24" style="font-weight:600">Murder Mystery 2</text><text x="1152" y="623" font-size="26" text-anchor="end">FlipScout</text></g><path transform="translate(1005 614) scale(.04) translate(-512 -515)" d="${FOX}" fill="none" stroke="${k.ink}" stroke-width="72" stroke-linejoin="round"/>` + tiles;
+
+    const picture = best && `<image href="${file(best[0])}" x="${x}" y="${y}" width="${size}" height="${size}"/>`;
+    star.innerHTML = !best ? '' : `<g transform="rotate(${is === 'loss' ? 6 : 10} ${cx} ${cy})">` + (is !== 'loss' ? picture : PIECES.map(([p, mx, my, turn], i) => {
+      const dots = p.split(' ').map(q => q.split(',').map(Number)), xs = dots.map(q => q[0]), ys = dots.map(q => q[1]);
+      const px = x + size * (Math.min(...xs) + Math.max(...xs)) / 2, py = y + size * (Math.min(...ys) + Math.max(...ys)) / 2;
+      return `<clipPath id="p${i}"><polygon points="${dots.map(q => `${x + q[0] * size},${y + q[1] * size}`).join(' ')}"/></clipPath><g transform="translate(${mx * size} ${my * size}) rotate(${turn} ${px} ${py})"><g clip-path="url(#p${i})">${picture}</g></g>`;
+    }).join('')) + '</g>';
+
+    // The number counts up. Its size is set by where it ends, so it doesn't jump.
+    const big = { fair: 'Fair', none: 'Pick' }[is] || signed(d), pill = is === 'none' ? 'something on both sides' : is === 'fair' && !percent ? 'Even' : signed(percent) + '%';
+    number.innerHTML = `<text x="40" fill="${k.ink}" style="letter-spacing:-.03em">${big}</text><rect x="48" y="446" height="53" rx="26.5" fill="${k.ink}"/><text x="68" y="483" font-size="30" fill="${dark ? '#0d0e10' : k.back}">${pill}</text>`;
+    const [word, plate, small] = number.children, wide = t => t.getComputedTextLength();
+    word.setAttribute('font-size', 280); const s = Math.min(280, 280 * 640 / wide(word)); word.setAttribute('font-size', s); word.setAttribute('y', 301 + .35 * s);
+    plate.setAttribute('width', wide(small) + 40);
+    cancelAnimationFrame(counting);
+    if (calm || dark) return;
+    const start = performance.now(), step = t => {
+      const p = Math.min(1, Math.max(0, t - start) / 1100), e = 1 - (1 - p) ** 2;
+      word.textContent = signed(Math.round(d * e)); small.textContent = signed(Math.round(percent * e)) + '%'; plate.setAttribute('width', wide(small) + 40);
+      if (p < 1) counting = requestAnimationFrame(step);
+    };
+    step(start);
   }
-  const total = id => [...$(id).querySelectorAll('[aria-pressed=true]')].reduce((s, b) => s + +b.dataset.v, 0);
+
+  // It sways on its own, and follows your mouse or finger
+  let x = .14, y = .06, aim = null, seenCard = false, last = 0;
+  function pose(now) {
+    if (!seenCard) return;
+    const a = .3 * Math.sin(now / 1100), to = aim || (calm ? [.14, .06] : [a, a * .4]), ease = 1 - Math.exp(-Math.min(60, now - last) / 90);
+    last = now; x += (to[0] - x) * ease; y += (to[1] - y) * ease;
+    card.style.setProperty('--x', x.toFixed(4)); card.style.setProperty('--y', y.toFixed(4));
+    card.style.setProperty('--shine', `calc(var(--glow)*${Math.min(1, Math.hypot(x, y) / .12).toFixed(3)})`);
+    requestAnimationFrame(pose);
+  }
+  const follow = e => { const r = view.getBoundingClientRect(), at = v => Math.max(-.5, Math.min(.5, v - .5)); aim = [at((e.clientX - r.left) / r.width), at((e.clientY - r.top) / r.height)]; };
+  view.addEventListener('pointermove', follow); view.addEventListener('pointerdown', follow);
+  for (const e of ['pointerleave', 'pointercancel']) view.addEventListener(e, () => aim = null);
+  new IntersectionObserver(([s]) => { if (s.isIntersecting && !seenCard) { seenCard = true; requestAnimationFrame(pose); } else seenCard = s.isIntersecting; }).observe(view);
+
+  const picked = id => [...$(id).querySelectorAll('[aria-pressed=true]')].map(b => [b.dataset.n, +b.dataset.v]).sort((a, b) => b[1] - a[1]);
   let was = 'win';
   function weigh() {
-    const g = total('mine'), t = total('theirs'), d = t - g, big = Math.max(g, t);
+    const mine = picked('mine'), theirs = picked('theirs'), sum = l => l.reduce((s, i) => s + i[1], 0), g = sum(mine), t = sum(theirs), d = t - g;
     const is = !g || !t ? 'none' : Math.abs(d) / g <= .03 ? 'fair' : d > 0 ? 'win' : 'loss';
     $('verdict').textContent = { none: 'Pick something on both sides', fair: 'A fair trade', win: `You come out ${d} ahead`, loss: `You’re overpaying by ${-d}` }[is];
-    $('why').textContent = { none: 'Then you’ll see who wins.', fair: 'Both sides are worth about the same.', win: `You get ${Math.round(d / g * 100)}% more than you give.`, loss: `You give ${Math.round(-d / t * 100)}% more than you get.` }[is];
-    count('give', g); count('get', t);
-    const x = is === 'none' ? 50 : 50 + Math.max(-1, Math.min(1, d / big * 2)) * 49;
-    for (const [k, v] of [['--x', x], ['--l', Math.min(50, x)], ['--w', Math.abs(x - 50)]]) $('bar').style.setProperty(k, v + '%');
+    $('why').textContent = is === 'none' ? 'Then you’ll see who wins.' : `You give ${g} and get ${t}.`;
+    drawCard(is, mine, theirs, d, g ? Math.round(d / g * 100) : 0);
     if (is === was) return;
     was = is; document.documentElement.style.setProperty('--now', `var(--${is})`);
     hero.classList.remove('go'); void hero.offsetWidth; hero.classList.add('go');
   }
   for (const id of ['mine', 'theirs']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); weigh(); } });
-  weigh();
+  weigh(); document.fonts?.ready.then(weigh);
 
   // The scan and the swap play once when you get there, and again when you ask
   const scan = document.querySelector('.scan'), keys = $('keys'), stage = $('stage');
