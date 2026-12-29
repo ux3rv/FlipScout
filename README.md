@@ -10,7 +10,7 @@ A free trade analyzer and trade checker for Murder Mystery 2 (MM2) on Windows. P
 
 FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on the website](https://ux3rv.github.io/FlipScout/).
 
-**Is it a virus?** 0 of 70 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/307fae64cf717731365a8f425d5e22e8450849cbde17e9e1e2ab479b9e89dff7) of the 4.8 download from December 29, 2026.
+**Is it a virus?** 0 of 69 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/e46af4012c961200b2d0d5274107e14e553f8d75446a8eafd7e1c0a865904335) of the 4.9 download from December 29, 2026.
 
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
 
@@ -41,6 +41,7 @@ FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on t
 - Small steps toward a goal you pick
 - Pick what you'd give and see what to ask for
 - Copies a trade message to paste in chat
+- Makes a trade ad for Discord, as a picture and a message, and warns you if you ask for too much or too little
 
 **Progress**
 
@@ -73,6 +74,10 @@ FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on t
 | --- | --- |
 | ![Home page with what your items are worth](pictures/home.webp) | ![Plan page with trades to look for](pictures/plan.webp) |
 
+**New in 4.9: trade ads.** Pick what you give and what you want, then paste the picture and the message in a Discord trading channel.
+
+![The trade ad maker, with Harvester for Corrupt and Immortal and a check that says it's fair for both sides](pictures/trade-ad.webp)
+
 The pictures use sample items.
 
 ## Install
@@ -81,7 +86,7 @@ The pictures use sample items.
 2. Open it. There's nothing to install. Tested on Windows 11.
 3. Open your inventory in MM2, press Alt+T and scroll through each tab. Your items are saved.
 
-**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/307fae64cf717731365a8f425d5e22e8450849cbde17e9e1e2ab479b9e89dff7):
+**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/e46af4012c961200b2d0d5274107e14e553f8d75446a8eafd7e1c0a865904335):
 
     certutil -hashfile FlipScout.exe SHA256
 
