@@ -91,7 +91,7 @@ It only looks at your screen. It never clicks, types or trades for you, never ch
 
 ## Help
 
-Ask in the [Discord server](https://discord.gg/mmhYJJ4xd3).
+Ask in the [Discord server](https://discord.gg/mmhYJJ4xd3). Follow FlipScout on [TikTok](https://www.tiktok.com/@flipscoutmm2), [Instagram](https://www.instagram.com/flipscoutmm2/) and [YouTube](https://www.youtube.com/@flipscoutmm2).
 
 ## Credits
 
