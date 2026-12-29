@@ -187,7 +187,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
     <h2>Everything it does</h2>
     <div class="groups">
       <div><h3>In a trade</h3><ul><li>Puts a value on every item, adds up both sides and says who comes out ahead</li><li>Says what to ask for, what to add or what to take out</li><li>Compares demand, so you know if what you get is easy to trade on</li><li>Warns about items that are dropping, jump around in price or are new event items</li><li>Keeps watching while the trade is open, with a red bar and a sound if they take something back out</li><li>Marks an item it isn’t sure about instead of guessing</li></ul></div>
-      <div><h3>In an inventory</h3><ul><li>Theirs: a green outline on items worth asking for, and what you could offer for each one</li><li>Theirs: a purple outline on anything from your wishlist</li><li>Yours: what to keep and what to get rid of</li><li>Saves your items as you scroll, with how many you have</li><li>Your mouse on an item shows its value on both lists, demand, rarity and how steady the price is</li></ul></div>
+      <div><h3>In an inventory</h3><ul><li>Theirs: a green outline on items worth asking for, and what you could offer for each one</li><li>Theirs: fair offers that weigh value, demand and rarity, also when someone owns a lot</li><li>Theirs: a purple outline on anything from your wishlist</li><li>Yours: what to keep and what to get rid of</li><li>Saves your items as you scroll, with how many you have</li><li>Your mouse on an item shows its value on both lists, demand, rarity and how steady the price is</li></ul></div>
       <div><h3>Plan</h3><ul><li>Realistic trades that gain you value with the items you own</li><li>Steps to split one big item, then combine up to a better one</li><li>Small steps toward a goal you pick</li><li>Pick what you’d give and see what to ask for</li><li>Copies a trade message to paste in chat</li></ul></div>
       <div><h3>Progress</h3><ul><li>What your items are worth, on a chart day by day</li><li>Trade history with what you gained on each one, and your last 7 days</li><li>Price changes over 14 days, and a notification when your items, goal or wishlist change price</li><li>A short summary after you close Roblox</li><li>Notes on players: mark them as good or to avoid</li></ul></div>
       <div><h3>Values</h3><ul><li>Search more than 1,000 items</li><li>Use MM2Values, Supreme Values or the average of both</li><li>New prices every 2 hours while it’s open</li></ul></div>
@@ -204,7 +204,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
       <li><h3>It never clicks, types or trades</h3><p>You make every trade yourself.</p></li>
       <li><h3>It never changes Roblox</h3><p>It reads what’s visible, the way you do.</p></li>
       <li><h3>It never asks for a login</h3><p>No password and no cookie. Your items and history stay on your PC.</p></li>
-      <li><h3>Is it a virus? 70 scanners found nothing</h3><p>VirusTotal checked the 4.6 download with 70 virus scanners on December 28, 2026, and none of them flagged it. <a href="https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c">See the scan</a></p></li>
+      <li><h3>Is it a virus? 70 scanners found nothing</h3><p>VirusTotal checked the 4.7 download with 70 virus scanners on December 29, 2026, and none of them flagged it. <a href="https://www.virustotal.com/gui/file/3a76d7f87e593f8a0046469e31b68904b876d2d1ac35e3c768f759265234e63a">See the scan</a></p></li>
       <li><h3>Windows may warn you the first time</h3><p>FlipScout is new and isn’t signed by a company, so Windows can say it doesn’t know it. Only use the download linked here or in the Discord server. If a stranger sends you a FlipScout file, don’t open it.</p></li>
     </ul>
   </div>
@@ -224,7 +224,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
   for (const box of document.querySelectorAll('[data-get]')) {
     const top = box.closest('.hero');
     box.innerHTML = DOWNLOAD ? `<a class="btn light" href="${DOWNLOAD}">Download for Windows</a><a class="btn ghost" href="${DISCORD}">Join the Discord</a>` : `<a class="btn light" href="${DISCORD}">Join the Discord</a>`;
-    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.<br><a href="https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c">0 of 70 virus scanners flagged it. See the scan</a></p>' : '<p>The download is almost ready. The server hears first.</p>');
+    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.<br><a href="https://www.virustotal.com/gui/file/3a76d7f87e593f8a0046469e31b68904b876d2d1ac35e3c768f759265234e63a">0 of 70 virus scanners flagged it. See the scan</a></p>' : '<p>The download is almost ready. The server hears first.</p>');
   }
 
   // The triangles from the logo
