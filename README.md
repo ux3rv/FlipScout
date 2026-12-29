@@ -48,7 +48,7 @@ Ask in the [Discord server](https://discord.gg/mmhYJJ4xd3).
 
 ## Credits
 
-Made by uxerv. © 2026 uxerv, all rights reserved. Free to download and use. The code isn't public.
+Made by uxerv. © 2026 uxerv, all rights reserved. Free to download and use. You may not copy it, change it, re-upload it or release it as your own. See [LICENSE](LICENSE).
 
 Values come from [mm2values.com](https://www.mm2values.com), and Supreme Values through [rblxvalue.com](https://rblxvalue.com).
 
