@@ -127,6 +127,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
 @media(max-width:900px){.top,.head,.swap .wrap,.safe .wrap,.join .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}.join .acts{justify-content:flex-start}}
 @media(max-width:640px){.tray img{left:24%;width:70%}.tray span{font-size:12px}.pages{grid-template-columns:minmax(0,1fr)}nav a:not(.brand){display:none}.sides{gap:0 14px}.tray{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.sum b{font-size:36px}.acts .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.scan::after{display:none}}
+.pages .wide{grid-column:1/-1}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FlipScout", "description": "Free MM2 trade analyzer and trade checker for Windows. Press Alt+T in a Murder Mystery 2 trade to see every item's value and who wins before you accept.", "url": "https://ux3rv.github.io/FlipScout/", "image": "https://ux3rv.github.io/FlipScout/card.jpg", "downloadUrl": "https://github.com/ux3rv/FlipScout/releases/latest", "operatingSystem": "Windows 11", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "uxerv"}, "sameAs": ["https://github.com/ux3rv/FlipScout", "https://www.tiktok.com/@flipscoutmm2", "https://www.instagram.com/flipscoutmm2/", "https://www.youtube.com/@flipscoutmm2"]}</script>
 </head>
@@ -178,6 +179,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
     <div class="pages">
       <figure><img src="home.webp" loading="lazy" width="1650" height="1170" alt="FlipScout's home page: items worth 1,186, a chart, the six best items and a goal."><figcaption><b>Home.</b> What your items are worth, day by day, and how close your goal is.</figcaption></figure>
       <figure><img src="plan.webp" loading="lazy" width="1650" height="1170" alt="FlipScout's plan page: a list of trades with what to give, what to get and a copy message button."><figcaption><b>Plan.</b> Trades that gain you value, and small steps up to better items.</figcaption></figure>
+      <figure class="wide"><img src="trade-ad.webp" loading="lazy" width="1680" height="1050" alt="FlipScout's trade ad maker: Harvester on the left, Corrupt and Immortal on the right, a check that says it's fair for both sides, and buttons to copy the picture and the message."><figcaption><b>Trade ads.</b> Pick what you give and what you want. You get a picture and a message to paste in a Discord trading channel, and FlipScout checks if people are likely to answer.</figcaption></figure>
       </div>
     <p class="more"><b>In someone’s inventory.</b> Open it and press Alt+T. Items worth asking for get a green outline, and your mouse on one shows what to offer for it.</p>
     <p class="small">These are pictures of the real app with sample items.</p>
@@ -190,7 +192,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
     <div class="groups">
       <div><h3>In a trade</h3><ul><li>Puts a value on every item, adds up both sides and says who comes out ahead</li><li>Says what to ask for, what to add or what to take out</li><li>Compares demand, so you know if what you get is easy to trade on</li><li>Warns about items that are dropping, jump around in price or are new event items</li><li>Keeps watching while the trade is open, with a red bar and a sound if they take something back out</li><li>Marks an item it isn’t sure about instead of guessing</li></ul></div>
       <div><h3>In an inventory</h3><ul><li>Theirs: a green outline on items worth asking for, and what you could offer for each one</li><li>Theirs: fair offers that weigh value, demand and rarity, also when someone owns a lot</li><li>Theirs: a purple outline on anything from your wishlist</li><li>Yours: what to keep and what to get rid of</li><li>Saves your items as you scroll, with how many you have</li><li>Your mouse on an item shows its value on both lists, demand, rarity and how steady the price is</li></ul></div>
-      <div><h3>Plan</h3><ul><li>Realistic trades that gain you value with the items you own</li><li>Steps to split one big item, then combine up to a better one</li><li>Small steps toward a goal you pick</li><li>Pick what you’d give and see what to ask for</li><li>Copies a trade message to paste in chat</li></ul></div>
+      <div><h3>Plan</h3><ul><li>Realistic trades that gain you value with the items you own</li><li>Steps to split one big item, then combine up to a better one</li><li>Small steps toward a goal you pick</li><li>Pick what you’d give and see what to ask for</li><li>Copies a trade message to paste in chat</li><li>Makes a trade ad for Discord, as a picture and a message, and warns you if you ask for too much or too little</li></ul></div>
       <div><h3>Progress</h3><ul><li>What your items are worth, on a chart day by day</li><li>Trade history with what you gained on each one, and your last 7 days</li><li>Price changes over 14 days, and a notification when your items, goal or wishlist change price</li><li>A short summary after you close Roblox</li><li>Notes on players: mark them as good or to avoid</li></ul></div>
       <div><h3>Values</h3><ul><li>Search more than 1,000 items</li><li>See which items are going up and going down, and by how much</li><li>Use MM2Values, Supreme Values or the average of both</li><li>New prices every 2 hours while it’s open</li></ul></div>
       <div><h3>Share</h3><ul><li>Turn a trade, your week or your portfolio into a 3D card that tilts, and save it as a picture, GIF or video</li><li>Hide your items, the values or your nickname first</li><li>A profile with a nickname, picture, bio and favorite items that stays on your PC</li></ul></div>
@@ -206,7 +208,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
       <li><h3>It never clicks, types or trades</h3><p>You make every trade yourself.</p></li>
       <li><h3>It never changes Roblox</h3><p>It reads what’s visible, the way you do.</p></li>
       <li><h3>It never asks for a login</h3><p>No password and no cookie. Your items and history stay on your PC.</p></li>
-      <li><h3>Is it a virus? 70 scanners found nothing</h3><p>VirusTotal checked the 4.8 download with 70 virus scanners on December 29, 2026, and none of them flagged it. <a href="https://www.virustotal.com/gui/file/307fae64cf717731365a8f425d5e22e8450849cbde17e9e1e2ab479b9e89dff7">See the scan</a></p></li>
+      <li><h3>Is it a virus? 69 scanners found nothing</h3><p>VirusTotal checked the 4.9 download with 69 virus scanners on December 29, 2026, and none of them flagged it. <a href="https://www.virustotal.com/gui/file/e46af4012c961200b2d0d5274107e14e553f8d75446a8eafd7e1c0a865904335">See the scan</a></p></li>
       <li><h3>Windows may warn you the first time</h3><p>FlipScout is new and isn’t signed by a company, so Windows can say it doesn’t know it. Only use the download linked here or in the Discord server. If a stranger sends you a FlipScout file, don’t open it.</p></li>
     </ul>
   </div>
@@ -239,7 +241,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
   for (const box of document.querySelectorAll('[data-get]')) {
     const top = box.closest('.hero');
     box.innerHTML = DOWNLOAD ? `<a class="btn light" href="${DOWNLOAD}">Download for Windows</a><a class="btn ghost" href="${DISCORD}">Join the Discord</a>` : `<a class="btn light" href="${DISCORD}">Join the Discord</a>`;
-    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.<br><a href="https://www.virustotal.com/gui/file/307fae64cf717731365a8f425d5e22e8450849cbde17e9e1e2ab479b9e89dff7">0 of 70 virus scanners flagged it. See the scan</a></p>' : '<p>The download is almost ready. The server hears first.</p>');
+    if (top) box.insertAdjacentHTML('afterend', DOWNLOAD ? '<p>Windows 11, 75 MB, nothing to install.<br><a href="https://www.virustotal.com/gui/file/e46af4012c961200b2d0d5274107e14e553f8d75446a8eafd7e1c0a865904335">0 of 69 virus scanners flagged it. See the scan</a></p>' : '<p>The download is almost ready. The server hears first.</p>');
   }
 
   // The triangles from the logo
