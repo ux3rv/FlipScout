@@ -10,7 +10,7 @@ A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade 
 
 FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on the website](https://ux3rv.github.io/FlipScout/).
 
-**Is it a virus?** 0 of 70 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/3a76d7f87e593f8a0046469e31b68904b876d2d1ac35e3c768f759265234e63a) of the 4.7 download from December 29, 2026.
+**Is it a virus?** 0 of 70 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/307fae64cf717731365a8f425d5e22e8450849cbde17e9e1e2ab479b9e89dff7) of the 4.8 download from December 29, 2026.
 
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
 
@@ -53,6 +53,7 @@ FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on t
 **Values**
 
 - Search more than 1,000 items
+- See which items are going up and going down, and by how much
 - Use MM2Values, Supreme Values or the average of both
 - New prices every 2 hours while it's open
 
@@ -80,7 +81,7 @@ The pictures use sample items.
 2. Open it. There's nothing to install. Tested on Windows 11.
 3. Open your inventory in MM2, press Alt+T and scroll through each tab. Your items are saved.
 
-**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/3a76d7f87e593f8a0046469e31b68904b876d2d1ac35e3c768f759265234e63a):
+**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/307fae64cf717731365a8f425d5e22e8450849cbde17e9e1e2ab479b9e89dff7):
 
     certutil -hashfile FlipScout.exe SHA256
 
@@ -92,7 +93,7 @@ The pictures use sample items.
 
 ## Is it safe?
 
-It only looks at your screen. It never clicks, types or trades for you, never changes Roblox, and never asks for a Roblox login. Your items and history stay on your PC. It goes online to get item values and pictures.
+It only looks at your screen. It never clicks, types or trades for you, never changes Roblox, and never asks for a Roblox login. Your items and history stay on your PC. It goes online to get item values and pictures, and to ask GitHub if there's a newer version. You download that yourself.
 
 ## Help
 
