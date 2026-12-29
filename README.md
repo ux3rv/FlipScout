@@ -6,6 +6,8 @@ A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade 
 
 **[Download FlipScout](https://github.com/ux3rv/FlipScout/releases/latest)** · [Join the Discord](https://discord.gg/mmhYJJ4xd3) · [Website](https://ux3rv.github.io/FlipScout/)
 
+**Is it a virus?** 0 of 70 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c) of the 4.6 download from December 28, 2026.
+
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
 
 ## Everything it does
@@ -73,7 +75,7 @@ The pictures use sample items.
 2. Open it. There's nothing to install. Tested on Windows 11.
 3. Open your inventory in MM2, press Alt+T and scroll through each tab. Your items are saved.
 
-**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one:
+**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/e58e8311ac00f0e42760a49197821447d54c360dccbc65e1160ae913b4a7036c):
 
     certutil -hashfile FlipScout.exe SHA256
 
