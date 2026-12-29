@@ -4,7 +4,7 @@
 
 A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade and it tells you what both sides are worth and who comes out ahead.
 
-**[Download FlipScout](https://github.com/ux3rv/FlipScout/releases/latest)** · [Join the Discord](https://discord.gg/mmhYJJ4xd3) · [Website](https://claude.ai/artifact/FFDwKCPmPdwUH1oVWLosm9)
+**[Download FlipScout](https://github.com/ux3rv/FlipScout/releases/latest)** · [Join the Discord](https://discord.gg/mmhYJJ4xd3) · [Website](https://ux3rv.github.io/FlipScout/)
 
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
 
