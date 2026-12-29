@@ -8,13 +8,58 @@ A free trade helper for Murder Mystery 2 on Windows. Press **Alt+T** in a trade 
 
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
 
-## What it does
+## Everything it does
 
-- **In a trade:** adds up both sides, compares demand, and says what to ask for.
-- **Swap alert:** a red bar and a loud sound if the other player takes something back out. Still look before you accept.
-- **In someone's inventory:** marks what's worth asking for and what you could offer for it.
-- **Plan:** realistic trades that gain you value, with a message you can copy.
-- **Your items:** what they're worth day by day, and how close your goal is.
+**In a trade**
+
+- Puts a value on every item, adds up both sides and says who comes out ahead
+- Says what to ask for, what to add or what to take out
+- Compares demand, so you know if what you get is easy to trade on
+- Warns about items that are dropping, jump around in price or are new event items
+- Keeps watching while the trade is open, with a red bar and a sound if they take something back out
+- Marks an item it isn't sure about instead of guessing
+
+**In an inventory**
+
+- Theirs: a green outline on items worth asking for, and what you could offer for each one
+- Theirs: a purple outline on anything from your wishlist
+- Yours: what to keep and what to get rid of
+- Saves your items as you scroll, with how many you have
+- Your mouse on an item shows its value on both lists, demand, rarity and how steady the price is
+
+**Plan**
+
+- Realistic trades that gain you value with the items you own
+- Steps to split one big item, then combine up to a better one
+- Small steps toward a goal you pick
+- Pick what you'd give and see what to ask for
+- Copies a trade message to paste in chat
+
+**Progress**
+
+- What your items are worth, on a chart day by day
+- Trade history with what you gained on each one, and your last 7 days
+- Price changes over 14 days, and a notification when your items, goal or wishlist change price
+- A short summary after you close Roblox
+- Notes on players: mark them as good or to avoid
+
+**Values**
+
+- Search more than 1,000 items
+- Use MM2Values, Supreme Values or the average of both
+- New prices every 2 hours while it's open
+
+**Share**
+
+- Turn a trade, your week or your portfolio into a picture, GIF or video
+- Hide your items, the values or your nickname first
+- A profile with a nickname, picture, bio and favorite items that stays on your PC
+
+**Make it yours**
+
+- Pick a background and color, or use your own
+- Change the shortcuts, sounds and how close counts as fair
+- Move the result card, resize it or make it see-through
 
 | Home | Plan |
 | --- | --- |
