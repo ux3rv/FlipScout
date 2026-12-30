@@ -8,6 +8,8 @@ A free trade analyzer and trade checker for Murder Mystery 2 (MM2) on Windows. P
 
 [![A 3D trade card made by FlipScout. It tilts while the number counts up to +144, next to a large ice crossbow.](pictures/card.webp)](https://ux3rv.github.io/FlipScout/)
 
+**FlipScout is still in beta.** It needs improvements and can get things wrong, so check a trade yourself before you accept. Found a problem? [Tell us on Discord](https://discord.gg/mmhYJJ4xd3).
+
 FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on the website](https://ux3rv.github.io/FlipScout/).
 
 **Is it a virus?** 0 of 69 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/1da40412d845a3ef7ce8b411375b5aa102bdacd3ca04eabf1dc984e7a02d8c14) of the 4.9.1 download from December 29, 2026.
