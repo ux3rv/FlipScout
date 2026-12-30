@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero .wrap{position:relative}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:18px}
 nav a{display:flex;align-items:center;min-height:44px;font-weight:550;text-decoration:none}nav a:hover{text-decoration:underline}
-nav .brand{gap:12px;font-size:20px;font-weight:700;margin-right:auto}nav .brand img{width:40px;border-radius:10px}
+nav .brand{gap:12px;font-size:20px;font-weight:700;margin-right:auto}nav .brand img{width:40px;border-radius:10px}nav .brand small{font-size:13px;font-weight:650;padding:2px 9px;border-radius:8px;background:#0003}
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(20px,3.5vw,52px) clamp(48px,6vw,88px)}
 .top>div>p{font-size:19px;margin-top:20px;max-width:36ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -135,12 +135,13 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
 <header class="hero go" id="top">
   <svg aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
   <div class="wrap">
-    <nav aria-label="Main"><a class="brand" href="#top"><img src="icon.png" alt="" width="40" height="40">FlipScout</a><a href="#scan">In a trade</a><a href="#app">The app</a><a href="#features">Features</a><a href="#safe">Safety</a><a href="https://discord.gg/mmhYJJ4xd3">Discord</a></nav>
+    <nav aria-label="Main"><a class="brand" href="#top"><img src="icon.png" alt="" width="40" height="40">FlipScout<small>Beta</small></a><a href="#scan">In a trade</a><a href="#app">The app</a><a href="#features">Features</a><a href="#safe">Safety</a><a href="https://discord.gg/mmhYJJ4xd3">Discord</a></nav>
     <div class="top">
       <div>
         <h1>Know if an MM2 trade is good before you accept</h1>
         <p>FlipScout is a free MM2 trade analyzer for Windows. It reads the trade on your screen, tells you who wins, and turns it into a 3D card you can send to your friends.</p>
         <div class="acts" data-get></div>
+        <p>FlipScout is still in beta. It needs improvements and can get things wrong, so check a trade yourself before you accept.</p>
       </div>
       <div class="play">
         <div class="view" id="view"><div class="card" id="card" role="img" aria-label="The trade as a FlipScout card"><div class="shade"></div><div class="back"><svg viewBox="0 0 1200 675"></svg></div><svg viewBox="0 0 1200 675" style="--z:32"></svg><svg viewBox="0 0 1200 675" style="--z:56"></svg><svg viewBox="0 0 1200 675" style="--z:100"></svg><svg viewBox="0 0 1200 675" style="--z:187" overflow="visible"></svg></div></div>
@@ -222,6 +223,7 @@ footer b{color:#fff;font-size:17px;display:block}footer p+p{margin-top:10px}.soc
       <li><h3>How is it different from an MM2 trade calculator?</h3><p>On a calculator website you add every item by hand. FlipScout reads the items from your screen when you press Alt+T.</p></li>
       <li><h3>Which MM2 values does it use?</h3><p>MM2Values, Supreme Values or the average of both. You pick.</p></li>
       <li><h3>Does it work on a phone?</h3><p>No. FlipScout only runs on a Windows PC.</p></li>
+      <li><h3>What does beta mean?</h3><p>FlipScout works, but it isn’t finished. Some things still need to get better, like reading every item right. If something is wrong, <a href="https://discord.gg/mmhYJJ4xd3">tell us on Discord</a>.</p></li>
       <li><h3>Is FlipScout free?</h3><p>Yes. There is nothing to pay for in the app.</p></li>
     </ul>
   </div>
