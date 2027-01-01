@@ -4,6 +4,8 @@
 
 A free trade analyzer and trade checker for Murder Mystery 2 (MM2) on Windows. Press **Alt+T** in a trade and it tells you what both sides are worth and who comes out ahead.
 
+**Why I made it:** I hated going back and forth between tabs to compare values in the middle of a trade. While I was checking, people would quit because I took too long. FlipScout gives you the answer without leaving the game.
+
 **[Download FlipScout](https://github.com/ux3rv/FlipScout/releases/latest)** · [Join the Discord](https://discord.gg/mmhYJJ4xd3) · [Website](https://ux3rv.github.io/FlipScout/)
 
 [![A 3D trade card made by FlipScout. It tilts while the number counts up to +144, next to a large ice crossbow.](pictures/card.webp)](https://ux3rv.github.io/FlipScout/)
