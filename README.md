@@ -12,7 +12,7 @@ A free trade analyzer and trade checker for Murder Mystery 2 (MM2) on Windows. P
 
 FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on the website](https://ux3rv.github.io/FlipScout/).
 
-**Is it a virus?** 0 of 68 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/677890f673f0eca9a062ab4c9706b920b922741f9fd3c843ab1eab1a50f935d5) of the 4.11.1 download from December 29, 2026.
+**Is it a virus?** 0 of 70 virus scanners flagged it. [See the VirusTotal scan](https://www.virustotal.com/gui/file/8d48de2a7d9edaada3122a14490b09214a7bbd128f51a6e075e7862edd37f179) of the 4.13.0 download from December 31, 2026.
 
 ![A trade in Murder Mystery 2 with a value on every item and a panel that says: You'd lose value. Ask for about 147 more, or take something out.](pictures/scan-after.webp)
 
@@ -76,7 +76,7 @@ FlipScout turns your trades into 3D cards like this one. [Tilt one yourself on t
 | --- | --- |
 | ![Home page with what your items are worth](pictures/home.webp) | ![Plan page with trades to look for](pictures/plan.webp) |
 
-**New in 4.11.1: collectables for a godly don't count as a win.** If you'd give a godly and mostly get items below godly, like Spectral Knife, the result says "Hard to trade on", even when the lists say you gain.
+**New in 4.13: clearer answers.** The result says if it's a good or bad trade, and why. If you overpay for something more people want, it can still say "Good trade, worth the overpay". Items that are losing value get a red tag in the trade.
 
 **New in 4.9: trade ads.** Pick what you give and what you want, then paste the picture and the message in a Discord trading channel.
 
@@ -90,7 +90,7 @@ The pictures use sample items.
 2. Open it. There's nothing to install. Tested on Windows 11.
 3. Open your inventory in MM2, press Alt+T and scroll through each tab. Your items are saved.
 
-**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/677890f673f0eca9a062ab4c9706b920b922741f9fd3c843ab1eab1a50f935d5):
+**Windows may say it doesn't know the app.** FlipScout is new and isn't signed by a company. Only download it from this page. Each release lists the file's SHA-256, so you can check you have the real one. It should match the one on the [VirusTotal scan](https://www.virustotal.com/gui/file/8d48de2a7d9edaada3122a14490b09214a7bbd128f51a6e075e7862edd37f179):
 
     certutil -hashfile FlipScout.exe SHA256
 
